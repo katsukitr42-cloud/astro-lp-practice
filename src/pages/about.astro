@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+
+const pageTitle = "私について";
+
+const identity = {
+  firstname: "サラ",
+  country: "日本",
+  occupation: "Webデザイナー",
+  hobbies: ["読書", "旅行", "写真撮影"],
+}
+
+const skills = ["HTML", "CSS", "JavaScript", "React", "Node.js", "ドキュメントの執筆"];
+
+const happy = true;
+const finished = false;
+const goal = 3;
+
+const skillColor = "crimson";
+const fontWeight = "bold";
+const textCase = "uppercase";
+---
+
+<html lang="ja">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{pageTitle}</title>
+
+		<style define:vars={{skillColor, fontWeight, textCase}}>
+			h1{
+				color: purple;
+				font-size: 4rem;
+			}
+			.skill{
+				color: var(--skillColor);
+				font-weight: var(--fontWeight);
+				text-transform: var(--textCase);}
+		</style>
+
+
+
+
+	</head>
+	<body>
+		<a href="/">ホーム</a>
+		<a href="/about/">概要</a>
+		<a href="/blog/">ブログ</a>
+
+		<h1>私のAstroサイト</h1>
+        <h1>{pageTitle}</h1>
+        <h2>...そして私の新しいAstroサイトについて！</h2>
+
+        <p>私はAstroの入門チュートリアルを進めています。これは私のwebサイトの２番目のページです</p>
+		<p>
+			このサイトはチュートリアルを進めるにつれて更新されていきます。
+		</p>
+
+		<h2>自己紹介</h2>
+		<p>私の名前は{identity.firstname}です。{identity.country}出身で、職業は{identity.occupation}です。</p>
+		<p>趣味は以下の通りです：</p>
+		<ul>
+			{identity.hobbies.map((hobby) => (
+				<li>{hobby}</li>
+			))}
+		</ul>
+
+		<h2>スキル</h2>
+		<p>私のスキルセットには以下が含まれます：</p>
+		<ul>
+			{skills.map((skill) => (
+				<li class="skill">{skill}</li>
+			))}
+		</ul>
+
+		{happy && <p>I am happy to be learning Astro! Astroを学べて幸せです！</p>}
+
+		{finished && <p>I finished this tutorial! このチュートリアルを終えました！</p>}
+
+		{goal === 3 ? <p>My goal is to finish in 3 days. 3日で終えるのが目標です。</p> : <p>My goal is not 3 days. 3日が目標ではありません。</p>}
+		
+	
+	</body>
+</html>
